@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tutorial — Loja no WhatsApp Business (Prospera Rio)</title>
+<meta name="description" content="Passo a passo prático e offline para criar a loja no WhatsApp Business: conta, catálogo, mensagens, etiquetas, atalhos, pagamentos e divulgação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Paleta Prospera Rio Oficial */
+  :root {
+    --azul-principal: #092040;
+    --azul-secundaria: #00B7D7;
+    --amarelo-acento: #ECC203;
+    --cinza-neutro: #EFF1F3;
+    --azul-escuro: #021738;
+    --branco: #FFFFFF;
+    --borda: #e6e9ef;
+    --sombra: rgba(9, 32, 64, 0.1);
+    --sombra-hover: rgba(9, 32, 64, 0.15);
+    --vermelho-alerta: #e74c3c;
+    --verde-sucesso: #27ae60;
+  }
+
+  /* Dark mode (opcional) */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --cinza-neutro: #1a1a1a;
+      --branco: #2d2d2d;
+      --azul-escuro: #e6e9ef;
+      --borda: #404040;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    background: var(--cinza-neutro);
+    color: var(--azul-escuro);
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 20px;
+  }
+
+  /* Tipografia */
+  h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  h1 { font-size: clamp(32px, 5vw, 44px); color: var(--branco); }
+  h2 { font-size: clamp(24px, 4vw, 32px); color: var(--azul-escuro); margin-bottom: 16px; }
+  h3 { font-size: 28px; color: var(--azul-secundaria); font-weight: 600; margin: 20px 0 12px; }
+  .subtitle { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 28px; color: var(--amarelo-acento); }
+  strong { font-weight: 700; color: var(--azul-secundaria); }
+  a { color: var(--azul-secundaria); text-decoration: none; transition: all 0.3s ease; }
+  a:hover { text-decoration: underline; color: var(--azul-principal); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* Barra de Progresso */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+    background: linear-gradient(90deg, var(--azul-secundaria), var(--amarelo-acento));
+    z-index: 1000; transition: width 0.3s ease;
+  }
+
+  /* Cabeçalho (sem quadradinhos no fundo) */
+  header {
+    background: linear-gradient(135deg, var(--azul-principal) 0%, var(--azul-escuro) 100%);
+    color: var(--branco); padding: 48px 0; position: relative; overflow: hidden;
+  }
+  /* Removido: header::before com grid */
+
+  .brand {
+    display: flex; gap: 16px; align-items: center; justify-content: center;
+    margin-bottom: 24px; position: relative; z-index: 1;
+  }
+
+  /* Logo topo */
+  .logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .logo {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .location-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .header-content { text-align: center; position: relative; z-index: 1; }
+  .header-description { opacity: 0.95; max-width: 800px; margin: 16px auto 0; font-size: 18px; }
+
+  /* Navegação Fixa */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--borda); box-shadow: 0 2px 20px var(--sombra);
+  }
+  .toc { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px; scrollbar-width: none; -ms-overflow-style: none; }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc a {
+    white-space: nowrap; border: 2px solid var(--borda); border-radius: 25px;
+    padding: 10px 16px; font-size: 14px; font-weight: 600; color: var(--azul-principal);
+    transition: all 0.3s ease; position: relative; overflow: hidden;
+  }
+  .toc a::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, var(--azul-secundaria), var(--amarelo-acento));
+    transition: left 0.3s ease; z-index: -1;
+  }
+  .toc a:hover::before, .toc a.active::before { left: 0; }
+  .toc a:hover, .toc a.active {
+    color: var(--branco); border-color: var(--azul-secundaria); transform: translateY(-2px); box-shadow: 0 4px 12px var(--sombra-hover);
+  }
+
+  /* Layout Principal */
+  main { padding: 32px 0; min-height: 100vh; }
+  .card {
+    background: var(--branco); border: 1px solid var(--borda); border-radius: 20px;
+    padding: 32px; margin: 24px 0; box-shadow: 0 4px 20px var(--sombra);
+    transition: all 0.3s ease; position: relative; overflow: hidden; animation: fadeInUp 0.6s ease-out;
+  }
+  .card::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+    background: linear-gradient(90deg, var(--azul-secundaria), var(--amarelo-acento)); opacity: 0; transition: opacity 0.3s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 40px var(--sombra-hover); }
+  .card:hover::before { opacity: 1; }
+  .intro { background: var(--branco); border-left: 6px solid var(--azul-secundaria); }
+  .step { border-left: 6px solid var(--azul-secundaria); position: relative; }
+  .step .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 50%; font-weight: 700; font-size: 18px; color: var(--branco);
+    background: linear-gradient(135deg, var(--azul-principal), var(--azul-secundaria));
+    margin-bottom: 16px; box-shadow: 0 4px 16px rgba(0, 183, 215, 0.3);
+  }
+
+  /* Grid */
+  .grid { display: grid; gap: 20px; margin: 24px 0; }
+  @media (min-width: 768px) { .cols-2 { grid-template-columns: 1fr 1fr; } .cols-3 { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Listas */
+  .list { background: rgba(255, 255, 255, 0.9); border-left: 4px solid var(--amarelo-acento); border-radius: 16px; padding: 20px; margin: 16px 0; border: 1px solid var(--borda); }
+  .list ul { list-style: none; }
+  .list li { padding: 12px 0 12px 32px; position: relative; transition: all 0.3s ease; }
+  .list li::before { content: '•'; position: absolute; left: 12px; color: var(--azul-secundaria); font-weight: 700; font-size: 16px; transition: all 0.3s ease; }
+  .list li:hover { color: var(--azul-principal); transform: translateX(4px); }
+  .list li:hover::before { color: var(--amarelo-acento); transform: scale(1.2); }
+
+  /* Caixas de Dicas / Avisos / Alerta */
+  .tips, .warn, .danger { border-radius: 16px; padding: 20px; margin: 20px 0; border: 2px solid; position: relative; overflow: hidden; }
+  .tips { border-color: var(--azul-secundaria); background: linear-gradient(135deg, rgba(0, 183, 215, 0.08), rgba(236, 194, 3, 0.08)); }
+  .warn { border-color: var(--amarelo-acento); background: rgba(236, 194, 3, 0.08); }
+  .danger { border-color: var(--vermelho-alerta); background: rgba(231, 76, 60, 0.08); }
+  .tips::before, .warn::before, .danger::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--azul-secundaria); }
+  .warn::before { background: var(--amarelo-acento); }
+  .danger::before { background: var(--vermelho-alerta); }
+
+  /* Caixas de Código */
+  .codebox {
+    position: relative; background: linear-gradient(135deg, #0b1220 0%, #1a2332 100%); color: #e7ecff;
+    border-radius: 16px; padding: 20px; margin: 20px 0; box-shadow: 0 8px 32px rgba(11, 18, 32, 0.3);
+    border: 1px solid rgba(231, 236, 255, 0.1);
+  }
+  .copybar { display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 12px; }
+  .snippet {
+    width: 100%; min-height: 120px; border: none; outline: none; background: transparent; color: #e7ecff;
+    font-weight: 600; font-size: 14px; resize: vertical; font-family: 'Courier New', monospace; line-height: 1.5;
+  }
+
+  /* Botões */
+  .btn {
+    display: inline-flex; gap: 8px; align-items: center; justify-content: center;
+    padding: 12px 20px; border-radius: 25px; font-weight: 700; font-size: 14px; border: 2px solid var(--borda);
+    background: var(--branco); color: var(--azul-principal); cursor: pointer; transition: all 0.3s ease; text-decoration: none; position: relative; overflow: hidden;
+  }
+  .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, var(--azul-principal), var(--azul-secundaria)); transition: left 0.3s ease; z-index: -1; }
+  .btn:hover::before { left: 0; }
+  .btn:hover { color: var(--branco); border-color: var(--azul-secundaria); transform: translateY(-2px); box-shadow: 0 8px 25px var(--sombra-hover); }
+  .btn-primary { background: var(--amarelo-acento); border-color: var(--amarelo-acento); color: var(--azul-escuro); }
+  .btn-primary::before { background: linear-gradient(90deg, var(--azul-secundaria), var(--azul-principal)); }
+  .btn-small { padding: 8px 14px; font-size: 12px; border-radius: 20px; }
+
+  /* Botão voltar ao topo */
+  .back-to-top {
+    position: fixed; bottom: 30px; right: 30px; z-index: 100;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--azul-secundaria); color: var(--branco);
+    border: none; cursor: pointer; font-size: 20px;
+    transition: all 0.3s ease; opacity: 0; visibility: hidden;
+    box-shadow: 0 4px 20px var(--sombra);
+  }
+  .back-to-top.visible { opacity: 1; visibility: visible; }
+  .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 8px 30px var(--sombra-hover); }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(135deg, var(--azul-principal) 0%, var(--azul-escuro) 100%);
+    color: var(--branco); border-radius: 24px; padding: 40px; text-align: center; margin: 32px 0; position: relative; overflow: hidden;
+  }
+  .cta::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(236, 194, 3, 0.1) 0%, transparent 70%); animation: pulse 4s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 0.8; } }
+  .cta h2 { color: var(--amarelo-acento); margin-bottom: 16px; position: relative; z-index: 1; }
+  .cta p { position: relative; z-index: 1; }
+
+  /* Métricas cards */
+  .metric-card {
+    background: var(--branco); border-radius: 12px; padding: 20px;
+    text-align: center; border-left: 4px solid var(--azul-secundaria);
+    box-shadow: 0 2px 10px var(--sombra);
+  }
+  .metric-number { font-size: 32px; font-weight: 700; color: var(--azul-principal); }
+  .metric-label { color: var(--azul-escuro); font-size: 14px; opacity: 0.8; }
+
+  /* FAQ */
+  details { margin: 16px 0; border-radius: 12px; overflow: hidden; transition: all 0.3s ease; }
+  summary { padding: 20px; background: var(--cinza-neutro); cursor: pointer; font-weight: 600; color: var(--azul-principal); transition: all 0.3s ease; border-left: 4px solid var(--azul-secundaria); }
+  summary:hover { background: var(--azul-secundaria); color: var(--branco); }
+  details[open] summary { background: var(--azul-principal); color: var(--branco); }
+  details p { padding: 20px; background: var(--branco); border-left: 4px solid var(--azul-secundaria); }
+
+  /* Footer */
+  footer {
+    background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-principal) 100%);
+    color: var(--branco); text-align: center; padding: 40px 20px; margin-top: 48px; position: relative;
+  }
+  footer h3 { color: var(--amarelo-acento); margin-bottom: 12px; }
+  .footer-logo {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 12px;
+  }
+
+  /* Search box */
+  .search-container { position: relative; margin: 20px 0; }
+  .search-box {
+    width: 100%; padding: 15px 20px 15px 50px;
+    border: 2px solid var(--borda); border-radius: 25px;
+    font-size: 16px; background: var(--branco);
+    transition: all 0.3s ease;
+  }
+  .search-box:focus {
+    outline: none; border-color: var(--azul-secundaria);
+    box-shadow: 0 0 0 3px rgba(0, 183, 215, 0.1);
+  }
+  .search-icon {
+    position: absolute; left: 18px; top: 50%;
+    transform: translateY(-50%); color: var(--azul-secundaria);
+  }
+
+  /* Responsividade */
+  @media (max-width: 768px) {
+    .container { padding: 0 16px; }
+    .card { padding: 24px; margin: 16px 0; }
+    .toc { padding: 10px 16px; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 20px; }
+    .subtitle { font-size: 20px; }
+    body { font-size: 16px; }
+    .grid.cols-2, .grid.cols-3 { grid-template-columns: 1fr; }
+    .back-to-top { bottom: 20px; right: 20px; width: 45px; height: 45px; }
+  }
+
+  /* Animações */
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Indicador lateral */
+  .section-indicator { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 50; display: none; }
+  @media (min-width: 1200px) { .section-indicator { display: block; } }
+  .section-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--borda); margin: 8px 0; cursor: pointer; transition: all 0.3s ease; }
+  .section-dot.active { background: var(--azul-secundaria); transform: scale(1.3); }
+
+  /* Acessibilidade */
+  @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+  <!-- Barra de Progresso -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Botão voltar ao topo -->
+  <button class="back-to-top" id="backToTop" title="Voltar ao topo">↑</button>
+
+  <!-- Indicador de Seções -->
+  <div class="section-indicator" id="sectionIndicator"></div>
+
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo-container">
+          <img id="logoTopo" class="logo"
+               src="https://lh3.googleusercontent.com/d/1x5sNkC9vd7CI78y0xdkWvgoadxPEMcIf=w800"
+               alt="Prospera Rio — Logomarca" />
+          <!-- opcional: <div class="location-text">MARÉ · JACAREZINHO</div> -->
+        </div>
+      </div>
+      <div class="header-content">
+        <h1>Tutorial — Loja no WhatsApp Business</h1>
+        <p class="subtitle">Guia completo: configuração, gestão, métricas e estratégias de crescimento</p>
+        <p class="header-description">"Marketing não é mais sobre os produtos que você cria, mas sobre as histórias que você conta." — Seth Godin</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="topbar">
+    <nav class="toc" id="toc">
+      <a href="#sobre">Sobre</a>
+      <a href="#conta">1. Conta</a>
+      <a href="#catalogo">2. Catálogo</a>
+      <a href="#mensagens">3. Mensagens</a>
+      <a href="#atalhos">4. Atalhos</a>
+      <a href="#etiquetas">5. Etiquetas</a>
+      <a href="#pagamentos">6. Pagamentos</a>
+      <a href="#metricas">7. Métricas</a>
+      <a href="#estoque">8. Estoque</a>
+      <a href="#juridico">9. Jurídico</a>
+      <a href="#crises">10. Crises</a>
+      <a href="#listas">11. Listas</a>
+      <a href="#divulgacao">12. Divulgação</a>
+      <a href="#escalabilidade">13. Escala</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <!-- Busca interna -->
+    <div class="search-container">
+      <div class="search-icon">🔍</div>
+      <input type="text" id="searchBox" class="search-box" placeholder="Buscar no tutorial..." />
+    </div>
+
+    <section id="sobre" class="card intro">
+      <h2>O que é a loja no WhatsApp Business</h2>
+      <p>É o catálogo de produtos dentro do próprio WhatsApp. O cliente visualiza itens, fala com você e fecha a compra pelo app. Você ganha velocidade com mensagens automáticas, organiza pedidos por etiquetas e recebe por Pix ou link de pagamento.</p>
+      
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Vitrine rápida</h3>
+          <p>Produtos com foto, preço e descrição. Até 500 itens por catálogo.</p>
+        </div>
+        <div class="card">
+          <h3>Atendimento ágil</h3>
+          <p>Saudação, ausência e respostas rápidas para não perder venda.</p>
+        </div>
+        <div class="card">
+          <h3>Gestão completa</h3>
+          <p>Métricas, controle de estoque e estratégias de crescimento.</p>
+        </div>
+      </div>
+      
+      <div style="margin-top: 24px;">
+        <a class="btn btn-primary" href="#conta">Começar Tutorial</a>
+        <button id="btn-print" class="btn">Salvar em PDF</button>
+        <button id="btn-share" class="btn">Compartilhar</button>
+      </div>
+    </section>
+
+    <!-- 1. Conta -->
+    <section id="conta" class="card step">
+      <div class="num">1</div>
+      <h2>Configurar a conta comercial</h2>
+      
+      <div class="grid cols-2">
+        <div>
+          <h3>Instalação</h3>
+          <div class="list">
+            <ul>
+              <li>Instale o aplicativo WhatsApp Business (Android/iOS).</li>
+              <li>Concorde com os termos e siga o assistente.</li>
+              <li>Preferencial: use um número dedicado do negócio.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3>Perfil da empresa</h3>
+          <div class="list">
+            <ul>
+              <li>Nome da loja, categoria e descrição objetiva.</li>
+              <li>Endereço, horário e site/Instagram (se tiver).</li>
+              <li>Foto de perfil com a sua marca (imagem quadrada).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tips">
+        <h3>Dica importante</h3>
+        <p><strong>Já usa WhatsApp pessoal?</strong> É possível migrar para o Business mantendo o histórico de conversas. Caminho: Configurações → Migrar para WhatsApp Business.</p>
+      </div>
+    </section>
+
+    <!-- 2. Catálogo -->
+    <section id="catalogo" class="card step">
+      <div class="num">2</div>
+      <h2>Criar o catálogo de produtos</h2>
+      
+      <h3>Caminho no app</h3>
+      <div class="list">
+        <ul>
+          <li>Configurações da empresa → Catálogo → Adicionar produto/serviço.</li>
+        </ul>
+      </div>
+
+      <h3>Adicionar itens</h3>
+      <div class="list">
+        <ul>
+          <li>Fotos nítidas e leves (até 10 por item).</li>
+          <li>Nome, preço, descrição e variações.</li>
+          <li>Link de pagamento, se utilizar.</li>
+          <li>Organize por categorias.</li>
+        </ul>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="tips">
+          <h3>Foto que vende</h3>
+          <ul>
+            <li>Boa iluminação e fundo limpo.</li>
+            <li>Mostre ângulos e uso real.</li>
+            <li>Padrão visual consistente.</li>
+            <li>Resolução ideal: 1080x1080px (formato quadrado).</li>
+            <li>Tamanho máximo: 5MB por foto.</li>
+          </ul>
+        </div>
+        <div class="tips">
+          <h3>Descrição completa</h3>
+          <ul>
+            <li>O que é, para quem serve, benefícios e medidas.</li>
+            <li>Preço e condições (prazo, retirada/entrega).</li>
+            <li>Garantias e políticas simples.</li>
+            <li>Palavras-chave para busca.</li>
+            <li>Informações sobre disponibilidade.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warn">
+        <h3>Limite importante</h3>
+        <p><strong>Até 500 itens por catálogo.</strong> Mantenha categorias claras para facilitar a busca. Organize produtos por tipo, preço ou popularidade.</p>
+      </div>
+    </section>
+
+    <!-- 3. Mensagens -->
+    <section id="mensagens" class="card step">
+      <div class="num">3</div>
+      <h2>Configurar mensagens automáticas</h2>
+
+      <h3>Saudação</h3>
+      <div class="list">
+        <ul>
+          <li>Configurações da empresa → Mensagem de saudação → Ativar.</li>
+          <li>Indique como o cliente encontra o catálogo e o próximo passo.</li>
+        </ul>
+      </div>
+
+      <div class="codebox">
+        <div class="copybar">
+          <button class="btn btn-small" data-copy="#txt-saudacao">Copiar texto</button>
+        </div>
+        <textarea id="txt-saudacao" class="snippet" readonly>Olá, seja bem-vindo(a) à [NOME DA LOJA]!
+
+Para ver nossos produtos, abra o catálogo aqui no WhatsApp. Se preferir, diga o que procura e eu envio opções rápidas.
+
+Horário de atendimento: [dias/horários]
+Tempo médio de resposta: até 30 minutos no horário comercial.</textarea>
+      </div>
+
+      <h3>Ausência</h3>
+      <div class="list">
+        <ul>
+          <li>Configurações da empresa → Mensagem de ausência → Ativar.</li>
+          <li>Informe quando retorna e como agilizar o pedido.</li>
+        </ul>
+      </div>
+
+      <div class="codebox">
+        <div class="copybar">
+          <button class="btn btn-small" data-copy="#txt-ausencia">Copiar texto</button>
+        </div>
+        <textarea id="txt-ausencia" class="snippet" readonly>Obrigado(a) pelo contato!
+
+No momento estou ausente, mas retorno em [horário/data].
+
+Para agilizar seu atendimento:
+1. Consulte nosso catálogo no WhatsApp
+2. Deixe sua dúvida ou pedido que respondo assim que possível
+3. Urgências: [telefone/email alternativo]
+
+Aguardo seu contato! 😊</textarea>
+      </div>
+    </section>
+
+    <!-- 4. Atalhos -->
+    <section id="atalhos" class="card step">
+      <div class="num">4</div>
+      <h2>Criar atalhos de mensagens</h2>
+
+      <h3>Como criar</h3>
+      <div class="list">
+        <ul>
+          <li>Configurações da empresa → Respostas rápidas/Atalhos.</li>
+          <li>Digite "/" na conversa para acessar rapidamente.</li>
+          <li>Crie para perguntas mais frequentes.</li>
+        </ul>
+      </div>
+
+      <!-- Atalhos Essenciais + Completo -->
+      <div class="grid cols-2">
+        <div class="tips">
+          <h3>Atalhos essenciais</h3>
+          <div class="list">
+            <ul>
+              <li><strong>/preco</strong> — Como consultar preços</li>
+              <li><strong>/entrega</strong> — Frete e prazos</li>
+              <li><strong>/pagamento</strong> — Formas aceitas</li>
+              <li><strong>/horario</strong> — Horário de atendimento</li>
+              <li><strong>/garantia</strong> — Trocas/devoluções</li>
+              <li><strong>/catalogo</strong> — Como ver produtos</li>
+              <li><strong>/promocao</strong> — Ofertas atuais</li>
+              <li><strong>/endereco</strong> — Endereço/retirada</li>
+              <li><strong>/minimo</strong> — Pedido mínimo</li>
+              <li><strong>/status</strong> — Acompanhar pedido</li>
+              <li><strong>/posvenda</strong> — Pós-venda/feedback</li>
+              <li><strong>/agradecimento</strong> — Agradecer compra</li>
+              <li><strong>/carrinho</strong> — Recuperar carrinho</li>
+              <li><strong>/producao</strong> — Prazo de produção</li>
+              <li><strong>/fretegratis</strong> — Política de frete grátis</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tips">
+          <h3>Textos prontos para copiar</h3>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-preco">Copiar</button></div>
+            <textarea id="at-preco" class="snippet" readonly>/preco — Os valores estão no catálogo. Se preferir, diga o produto e eu confirmo preço e promoções do dia.</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-entrega">Copiar</button></div>
+            <textarea id="at-entrega" class="snippet" readonly>🚚 /entrega — Entregas:
+• Região central: R$ 8,00 (até 2h)
+• Demais bairros: R$ 12,00 (até 4h)
+• Compras acima de R$ 50: FRETE GRÁTIS
+• Retirada: sem custo — [endereço]
+Horário: seg a sáb, 9h–18h</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-pagamento">Copiar</button></div>
+            <textarea id="at-pagamento" class="snippet" readonly>💳 /pagamento — Aceitamos:
+• PIX (5% de desconto)
+• Cartão via link (até 3x)
+• Dinheiro na retirada
+Quer prosseguir? Te envio o link/QR agora.</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-horario">Copiar</button></div>
+            <textarea id="at-horario" class="snippet" readonly>🕘 /horario — Funcionamento:
+• Seg a Sex: 8h–18h
+• Sáb: 8h–14h
+• Dom: fechado
+Fora do horário, respondo no próximo dia útil.</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-garantia">Copiar</button></div>
+            <textarea id="at-garantia" class="snippet" readonly>✅ /garantia — Política:
+• 7 dias para troca por defeito
+• 30 dias para arrependimento (online)
+• Produto na embalagem original
+Fale comigo por aqui para acionar.</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-catalogo">Copiar</button></div>
+            <textarea id="at-catalogo" class="snippet" readonly>🛍️ /catalogo — Para ver os produtos:
+1) Toque no ícone de anexo
+2) Selecione Catálogo
+3) Abra a categoria desejada
+Se preferir, me diga o que procura e eu envio opções.</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-promocao">Copiar</button></div>
+            <textarea id="at-promocao" class="snippet" readonly>🔥 /promocao — Válido até [data]:
+• [Produto] de R$ [x] por R$ [y]
+• [Produto] de R$ [x] por R$ [y]
+Estoque limitado. Quer garantir?</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-endereco">Copiar</button></div>
+            <textarea id="at-endereco" class="snippet" readonly>📍 /endereco — Retirada/loja:
+[Seu endereço completo]
+Atendimento: seg a sáb, 9h–18h
+Me avise antes de vir para agilizar!</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-minimo">Copiar</button></div>
+            <textarea id="at-minimo" class="snippet" readonly>🧾 /minimo — Pedido mínimo:
+• R$ 30 para entregas
+• Sem mínimo para retirada
+Dúvidas? Posso calcular seu frete.</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-status">Copiar</button></div>
+            <textarea id="at-status" class="snippet" readonly>📦 /status — Acompanhamento:
+Me diga seu nome/telefone e verifico agora.
+Etapas: Separando → Em entrega → Concluído.</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-posvenda">Copiar</button></div>
+            <textarea id="at-posvenda" class="snippet" readonly>💬 /posvenda — Tudo certo com seu pedido?
+Seu feedback é muito importante. Se puder, avalie nosso atendimento e qualidade. Obrigado!</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-agradecimento">Copiar</button></div>
+            <textarea id="at-agradecimento" class="snippet" readonly>🙏 /agradecimento — Obrigado pela compra!
+Qualquer dúvida, chame por aqui. Quando usar, marca a gente: @seuperfil 😉</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-carrinho">Copiar</button></div>
+            <textarea id="at-carrinho" class="snippet" readonly>🛒 /carrinho — Vi que ficou interessado em [produto].
+Quer que eu reserve pra você? Posso calcular o frete e já mando o link de pagamento.</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-producao">Copiar</button></div>
+            <textarea id="at-producao" class="snippet" readonly>🛠️ /producao — Prazos de produção:
+• Produtos sob encomenda: [x] dias úteis
+• Personalizados: [x]–[y] dias úteis
+Te aviso assim que ficar pronto!</textarea>
+          </div>
+
+          <div class="codebox">
+            <div class="copybar"><button class="btn btn-small" data-copy="#at-fretegratis">Copiar</button></div>
+            <textarea id="at-fretegratis" class="snippet" readonly>🎁 /fretegratis — Política:
+• Frete grátis acima de R$ [valor]
+• Bairros: [lista]
+Promoções podem alterar essa condição.</textarea>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Etiquetas -->
+    <section id="etiquetas" class="card step">
+      <div class="num">5</div>
+      <h2>Organizar com etiquetas</h2>
+
+      <h3>Sistema de cores</h3>
+      <div class="list">
+        <ul>
+          <li>Configurações da empresa → Etiquetas → Nova etiqueta.</li>
+          <li>Aplique nas conversas para organizar o atendimento.</li>
+          <li>Use para filtrar e buscar conversas específicas.</li>
+        </ul>
+      </div>
+
+      <div class="grid cols-3">
+        <div class="metric-card">
+          <div class="metric-number" style="color: var(--verde-sucesso);">🟢</div>
+          <div class="metric-label">Pedido Confirmado</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number" style="color: var(--amarelo-acento);">🟡</div>
+          <div class="metric-label">Aguardando Pagamento</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number" style="color: var(--vermelho-alerta);">🔴</div>
+          <div class="metric-label">Problema/Reclamação</div>
+        </div>
+      </div>
+
+      <div class="tips">
+        <h3>Sistema completo de etiquetas</h3>
+        <div class="list">
+          <ul>
+            <li><strong>🟢 Vendido</strong> — Pedido confirmado e pago</li>
+            <li><strong>🟡 Negociando</strong> — Cliente interessado</li>
+            <li><strong>🔴 Problema</strong> — Reclamação ou dificuldade</li>
+            <li><strong>🟣 VIP</strong> — Clientes especiais/volumosos</li>
+            <li><strong>🔵 Novo</strong> — Primeiro contato</li>
+            <li><strong>⚫ Arquivado</strong> — Sem resposta/desinteressado</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Pagamentos -->
+    <section id="pagamentos" class="card step">
+      <div class="num">6</div>
+      <h2>Configurar pagamentos</h2>
+
+      <div class="grid cols-2">
+        <div>
+          <h3>PIX (Recomendado)</h3>
+          <div class="list">
+            <ul>
+              <li>Instantâneo e sem taxa adicional para o cliente.</li>
+              <li>Crie QR Code para cada pedido.</li>
+              <li>Confirme o pagamento antes de enviar produto.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3>Links de pagamento</h3>
+          <div class="list">
+            <ul>
+              <li>Mercado Pago, PagSeguro, PayPal ou outros.</li>
+              <li>Cliente paga direto no link com cartão.</li>
+              <li>Você recebe confirmação automática.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn">
+        <h3>Segurança nos pagamentos</h3>
+        <p><strong>Nunca envie produtos sem confirmar o pagamento.</strong> Para PIX, verifique se o valor caiu. Para links, aguarde confirmação da plataforma.</p>
+      </div>
+
+      <div class="codebox">
+        <div class="copybar">
+          <button class="btn btn-small" data-copy="#txt-pagamento">Copiar modelo</button>
+        </div>
+        <textarea id="txt-pagamento" class="snippet" readonly>💳 FORMAS DE PAGAMENTO
+
+• PIX (desconto de 5%)
+• Cartão via link (até 12x)
+• Dinheiro na entrega (região central)
+
+Chave PIX: [sua chave]
+Link de pagamento: [seu link]
+
+Após o pagamento, envie o comprovante para confirmar o pedido! 📱</textarea>
+      </div>
+    </section>
+
+    <!-- 7. Métricas -->
+    <section id="metricas" class="card step">
+      <div class="num">7</div>
+      <h2>Acompanhar métricas</h2>
+
+      <h3>Estatísticas do WhatsApp</h3>
+      <div class="list">
+        <ul>
+          <li>Configurações da empresa → Estatísticas.</li>
+          <li>Mensagens enviadas, entregues e lidas.</li>
+          <li>Crescimento de contatos.</li>
+        </ul>
+      </div>
+
+      <div class="grid cols-3">
+        <div class="metric-card">
+          <div class="metric-number">📨</div>
+          <div class="metric-label">Mensagens enviadas</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number">✅</div>
+          <div class="metric-label">Taxa de entrega</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number">👀</div>
+          <div class="metric-label">Taxa de leitura</div>
+        </div>
+      </div>
+
+      <div class="tips">
+        <h3>Métricas para acompanhar</h3>
+        <div class="list">
+          <ul>
+            <li><strong>Conversões</strong> — contatos que viram vendas</li>
+            <li><strong>Ticket médio</strong> — valor médio por pedido</li>
+            <li><strong>Tempo de resposta</strong> — rapidez no atendimento</li>
+            <li><strong>Satisfação</strong> — feedbacks/avaliações</li>
+            <li><strong>Origem</strong> — de onde vêm os clientes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Estoque -->
+    <section id="estoque" class="card step">
+      <div class="num">8</div>
+      <h2>Controlar estoque</h2>
+
+      <h3>No catálogo</h3>
+      <div class="list">
+        <ul>
+          <li>Marque produtos como “esgotado” quando acabar.</li>
+          <li>Atualize preços e disponibilidade com frequência.</li>
+          <li>Indique “últimas unidades” na descrição.</li>
+        </ul>
+      </div>
+
+      <div class="tips">
+        <h3>Controle manual simples</h3>
+        <div class="codebox">
+          <div class="copybar">
+            <button class="btn btn-small" data-copy="#txt-estoque">Copiar planilha</button>
+          </div>
+          <textarea id="txt-estoque" class="snippet" readonly>CONTROLE DE ESTOQUE - [MÊS/ANO]
+
+Produto | Estoque Inicial | Vendas | Estoque Atual | Ponto de Reposição
+--------|-----------------|--------|---------------|-------------------
+Produto A | 50 | 12 | 38 | 10
+Produto B | 25 | 8 | 17 | 5
+Produto C | 100 | 45 | 55 | 20
+
+💡 Dica: Atualize semanalmente e reponha quando atingir o ponto mínimo!</textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Jurídico -->
+    <section id="juridico" class="card step">
+      <div class="num">9</div>
+      <h2>Aspectos legais básicos</h2>
+
+      <div class="grid cols-2">
+        <div>
+          <h3>Código de Defesa do Consumidor</h3>
+          <div class="list">
+            <ul>
+              <li>7 dias para desistência (compras online).</li>
+              <li>30 dias para trocar produtos com defeito.</li>
+              <li>Informações claras sobre produto e entrega.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3>Informações obrigatórias</h3>
+          <div class="list">
+            <ul>
+              <li>Nome da empresa ou pessoa física.</li>
+              <li>CNPJ ou CPF (no comprovante/nota).</li>
+              <li>Endereço e forma de contato.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn">
+        <h3>Importante</h3>
+        <p>Este tutorial oferece <strong>orientações básicas</strong>. Para questões específicas, consulte sempre um contador ou advogado especializado.</p>
+      </div>
+
+      <div class="codebox">
+        <div class="copybar">
+          <button class="btn btn-small" data-copy="#txt-termos">Copiar modelo</button>
+        </div>
+        <textarea id="txt-termos" class="snippet" readonly>📋 POLÍTICA DE VENDAS
+
+• Prazo de entrega: até [X] dias úteis
+• Troca: até 7 dias para produtos com defeito
+• Devolução: até 7 dias para compras online (produto lacrado)
+• Garantia: conforme fabricante
+
+Dúvidas? Entre em contato: [seu contato]
+[Seu nome/empresa] — [CPF/CNPJ] — [Endereço]</textarea>
+      </div>
+    </section>
+
+    <!-- 10. Gestão de Crises -->
+    <section id="crises" class="card step">
+      <div class="num">10</div>
+      <h2>Gestão de crises e reclamações</h2>
+
+      <h3>Protocolo de atendimento</h3>
+      <div class="list">
+        <ul>
+          <li>Responda rapidamente, mesmo que para pedir prazo.</li>
+          <li>Ouça o problema antes de oferecer solução.</li>
+          <li>Documente tudo e mantenha etiquetas organizadas.</li>
+        </ul>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="tips">
+          <h3>Respostas para situações comuns</h3>
+          <div class="list">
+            <ul>
+              <li><strong>Atraso na entrega:</strong> assumir + nova previsão</li>
+              <li><strong>Defeito:</strong> troca imediata ou reembolso</li>
+              <li><strong>Cobrança indevida:</strong> verificar + estorno</li>
+              <li><strong>Insatisfação:</strong> ouvir + compensação</li>
+            </ul>
+          </div>
+        </div>
+        <div class="danger">
+          <h3>O que NUNCA fazer</h3>
+          <div class="list">
+            <ul>
+              <li>Ignorar reclamações</li>
+              <li>Responder com grosseria</li>
+              <li>Culpar o cliente</li>
+              <li>Prometer o que não pode cumprir</li>
+              <li>Discutir publicamente</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="codebox">
+        <div class="copybar">
+          <button class="btn btn-small" data-copy="#txt-crise">Copiar modelo</button>
+        </div>
+        <textarea id="txt-crise" class="snippet" readonly>Olá [nome],
+
+Peço desculpas pelo inconveniente em relação a [problema]. Já estou providenciando a solução.
+
+Vou [ação específica] e te dou retorno em até [prazo].
+
+Sua satisfação é muito importante para nós.
+[Seu nome]</textarea>
+      </div>
+    </section>
+
+    <!-- 11. Listas -->
+    <section id="listas" class="card step">
+      <div class="num">11</div>
+      <h2>Usar listas de transmissão</h2>
+
+      <h3>Como criar</h3>
+      <div class="list">
+        <ul>
+          <li>WhatsApp → Nova lista de transmissão (até 256 contatos).</li>
+          <li>Só recebem quem tem seu número salvo.</li>
+          <li>Envie conteúdo de valor, não spam.</li>
+        </ul>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="tips">
+          <h3>Tipos de lista</h3>
+          <div class="list">
+            <ul>
+              <li><strong>Clientes VIP:</strong> ofertas exclusivas</li>
+              <li><strong>Lançamentos:</strong> novidades</li>
+              <li><strong>Promoções:</strong> descontos</li>
+              <li><strong>Informativos:</strong> horários, mudanças</li>
+            </ul>
+          </div>
+        </div>
+        <div class="warn">
+          <h3>Cuidados importantes</h3>
+          <div class="list">
+            <ul>
+              <li>Não envie mensagens todos os dias</li>
+              <li>Sempre ofereça opção de sair</li>
+              <li>Teste horários de melhor engajamento</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="codebox">
+        <div class="copybar">
+          <button class="btn btn-small" data-copy="#txt-promocao">Copiar modelo</button>
+        </div>
+        <textarea id="txt-promocao" class="snippet" readonly>🔥 OFERTA ESPECIAL - Só hoje!
+
+[NOME DO PRODUTO]
+De R$ [preço normal] por R$ [preço promocional]
+
+✅ Entrega grátis
+✅ Garantia de 30 dias
+✅ Últimas unidades!
+
+Para comprar: responda esta mensagem
+Válido até: [data/horário]
+
+Para sair dessa lista, envie SAIR</textarea>
+      </div>
+    </section>
+
+    <!-- 12. Divulgação -->
+    <section id="divulgacao" class="card step">
+      <div class="num">12</div>
+      <h2>Estratégias de divulgação</h2>
+
+      <div class="grid cols-2">
+        <div>
+          <h3>Redes sociais</h3>
+          <div class="list">
+            <ul>
+              <li>Instagram: Stories, posts e bio com link WhatsApp.</li>
+              <li>Facebook: página com botão WhatsApp.</li>
+              <li>TikTok: vídeos mostrando produtos com contato.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3>Marketing local</h3>
+          <div class="list">
+            <ul>
+              <li>Google Meu Negócio com número do WhatsApp.</li>
+              <li>Panfletos/embalagens com QR Code.</li>
+              <li>Parcerias com comércios locais.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>Link personalizado</h3>
+      <div class="codebox">
+        <div class="copybar">
+          <button class="btn btn-small" data-copy="#txt-link">Copiar formato</button>
+        </div>
+        <textarea id="txt-link" class="snippet" readonly>Seu link direto para WhatsApp:
+https://wa.me/55[SEU_NUMERO]?text=Olá! Vi seus produtos e gostaria de mais informações.
+
+Exemplo:
+https://wa.me/5521987654321?text=Olá! Vi seus produtos e gostaria de mais informações.
+
+Cole este link nas redes sociais, site e materiais impressos!</textarea>
+      </div>
+
+      <div class="tips">
+        <h3>Dicas de engajamento</h3>
+        <div class="list">
+          <ul>
+            <li>Mostre bastidores e clientes usando os produtos</li>
+            <li>Compartilhe depoimentos e avaliações</li>
+            <li>Use hashtags locais</li>
+            <li>Responda comentários rapidamente</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Escalabilidade -->
+    <section id="escalabilidade" class="card step">
+      <div class="num">13</div>
+      <h2>Crescimento e escalabilidade</h2>
+
+      <div class="grid cols-3">
+        <div class="metric-card">
+          <div class="metric-number">1–50</div>
+          <div class="metric-label">Pedidos/mês — Gestão manual</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number">50–200</div>
+          <div class="metric-label">Pedidos/mês — Ferramentas de apoio</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-number">200+</div>
+          <div class="metric-label">Pedidos/mês — WhatsApp API</div>
+        </div>
+      </div>
+
+      <h3>Ferramentas para crescer</h3>
+      <div class="list">
+        <ul>
+          <li><strong>Planilhas:</strong> pedidos, estoque, clientes</li>
+          <li><strong>ERP/Apps:</strong> Tiny, Bling, ContaAzul</li>
+          <li><strong>Chatbots:</strong> atendimento 24h</li>
+          <li><strong>WhatsApp Business API:</strong> grandes volumes</li>
+          <li><strong>Integrações:</strong> e-commerce + WhatsApp</li>
+        </ul>
+      </div>
+
+      <div class="tips">
+        <h3>Sinais de que é hora de escalar</h3>
+        <div class="list">
+          <ul>
+            <li>Demora para responder &gt; 1h</li>
+            <li>Mais de 100 conversas/semana</li>
+            <li>Perda de pedidos por demora</li>
+            <li>Dificuldade com estoque/entregas</li>
+            <li>Reclamações por lentidão</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="card">
+      <h2>Perguntas frequentes</h2>
+      
+      <details>
+        <summary>Posso usar WhatsApp Business no computador?</summary>
+        <p>Sim! Use o WhatsApp Web (web.whatsapp.com) conectando com seu celular. Facilita a digitação e a gestão do catálogo.</p>
+      </details>
+
+      <details>
+        <summary>Quantos produtos posso cadastrar?</summary>
+        <p>Até 500 por catálogo. Se precisar de mais, reorganize categorias ou utilize ferramentas integradas.</p>
+      </details>
+
+      <details>
+        <summary>Como fazer backup das conversas importantes?</summary>
+        <p>Use o backup do WhatsApp. Para conversas específicas: conversa → Mais → Exportar conversa.</p>
+      </details>
+
+      <details>
+        <summary>Posso ter múltiplos atendentes?</summary>
+        <p>No app padrão não. Para multiusuários, use WhatsApp Business API (pago) ou soluções de terceiros.</p>
+      </details>
+
+      <details>
+        <summary>Como evitar banimento?</summary>
+        <p>Evite spam, respeite pedidos de descadastro, não use listas compradas e mantenha atendimento humanizado.</p>
+      </details>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta">
+      <h2>Pronto para começar sua loja?</h2>
+      <p>Siga este tutorial e transforme seu WhatsApp em uma ferramenta poderosa de vendas. Consistência e bom atendimento fazem toda a diferença!</p>
+      <div style="margin-top: 20px;">
+        <button id="btn-restart" class="btn btn-primary">Recomeçar tutorial</button>
+        <button id="btn-download" class="btn">Baixar checklist</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img class="footer-logo" 
+           src="https://lh3.googleusercontent.com/d/1x5sNkC9vd7CI78y0xdkWvgoadxPEMcIf=w800" 
+           alt="Prospera Rio" />
+      <h3>Prospera Rio</h3>
+      <p>Capacitação para empreendedores · Maré · Jacarezinho, RJ</p>
+      <div style="margin-top: 20px; font-size: 14px; opacity: 0.8;">
+        <p>© 2025 Prospera Rio. Material educacional gratuito.</p>
+        <p>Este tutorial foi criado para fins educacionais. Para questões legais específicas, consulte profissionais qualificados.</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+/* ===== JS principal ===== */
+document.addEventListener('DOMContentLoaded', function() {
+
+  /* Barra de progresso */
+  function updateProgressBar() {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById('progressBar').style.width = progress + '%';
+  }
+
+  /* Botão voltar ao topo */
+  function updateBackToTop() {
+    const backToTop = document.getElementById('backToTop');
+    if (window.pageYOffset > 300) backToTop.classList.add('visible');
+    else backToTop.classList.remove('visible');
+  }
+  document.getElementById('backToTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* Navegação ativa + indicador lateral */
+  const tocLinks = [...document.querySelectorAll('#toc a')];
+  const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const observerOptions = { rootMargin: '-20% 0px -70% 0px', threshold: 0 };
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        updateSectionIndicator(entry.target.id);
+      }
+    });
+  }, observerOptions);
+  sections.forEach(section => observer.observe(section));
+
+  function createSectionIndicator() {
+    const indicator = document.getElementById('sectionIndicator');
+    sections.forEach((section) => {
+      const dot = document.createElement('div');
+      dot.className = 'section-dot';
+      dot.dataset.section = section.id;
+      dot.addEventListener('click', () => section.scrollIntoView({ behavior: 'smooth' }));
+      indicator.appendChild(dot);
+    });
+  }
+  function updateSectionIndicator(activeId) {
+    document.querySelectorAll('.section-dot').forEach(dot => {
+      dot.classList.toggle('active', dot.dataset.section === activeId);
+    });
+  }
+
+  /* Busca interna */
+  const searchBox = document.getElementById('searchBox');
+  searchBox.addEventListener('input', function() {
+    const term = this.value.toLowerCase();
+    const allSections = document.querySelectorAll('main section');
+    allSections.forEach(section => {
+      const text = section.textContent.toLowerCase();
+      const show = term === '' || text.includes(term);
+      section.style.display = show ? 'block' : 'none';
+    });
+  });
+
+  /* Copiar texto (Clipboard API com fallback) */
+  async function copyToClipboard(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); document.body.removeChild(ta);
+      return ok;
+    }
+  }
+  document.addEventListener('click', async function(e) {
+    if (e.target.matches('[data-copy]')) {
+      const target = document.querySelector(e.target.getAttribute('data-copy'));
+      if (target) {
+        const success = await copyToClipboard(target.value || target.textContent);
+        if (success) {
+          const old = e.target.textContent;
+          e.target.textContent = 'Copiado!';
+          setTimeout(() => e.target.textContent = old, 1500);
+        }
+      }
+    }
+  });
+
+  /* Botões principais */
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+  document.getElementById('btn-share').addEventListener('click', () => {
+    if (navigator.share) {
+      navigator.share({
+        title: 'Tutorial - Loja no WhatsApp Business',
+        text: 'Guia completo para criar sua loja no WhatsApp Business',
+        url: window.location.href
+      });
+    } else {
+      const url = window.location.href;
+      copyToClipboard(url);
+      alert('Link copiado para a área de transferência!');
+    }
+  });
+
+  document.getElementById('btn-restart').addEventListener('click', () => {
+    document.getElementById('sobre').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('btn-download').addEventListener('click', function() {
+    const checklist = `CHECKLIST - LOJA NO WHATSAPP BUSINESS
+
+□ 1. CONTA
+  □ Instalar WhatsApp Business
+  □ Configurar perfil da empresa
+  □ Adicionar foto, descrição e contatos
+
+□ 2. CATÁLOGO
+  □ Criar categorias
+  □ Adicionar produtos com fotos e preços
+  □ Organizar por popularidade/tipo
+
+□ 3. MENSAGENS
+  □ Configurar saudação automática
+  □ Configurar mensagem de ausência
+  □ Testar funcionamento
+
+□ 4. ATALHOS
+  □ /preco /entrega /pagamento
+  □ /horario /garantia /catalogo
+  □ /promocao /endereco /minimo
+  □ /status /posvenda /agradecimento
+  □ /carrinho /producao /fretegratis
+
+□ 5. ETIQUETAS
+  □ Definir sistema de cores
+  □ Marcar estágio de cada pedido
+
+□ 6. PAGAMENTOS
+  □ Chave PIX configurada
+  □ Link de pagamento testado
+
+□ 7. DIVULGAÇÃO
+  □ Link wa.me criado
+  □ QR Code em materiais
+  □ Calendário de posts
+`;
+    const blob = new Blob([checklist], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'checklist-whatsapp-business.txt'; a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  /* Scroll listeners */
+  window.addEventListener('scroll', () => {
+    updateProgressBar();
+    updateBackToTop();
+  });
+
+  /* Links âncora com smooth */
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  /* Indicador lateral */
+  createSectionIndicator();
+
+  /* Animação de entrada */
+  const animateOnScroll = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(30px)';
+    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    animateOnScroll.observe(card);
+  });
+
+  /* Service Worker básico para uso offline */
+  if ('serviceWorker' in navigator) {
+    const swCode = `
+      const CACHE_NAME = 'whatsapp-tutorial-v1';
+      self.addEventListener('install', (event) => {
+        event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(['/'])));
+      });
+      self.addEventListener('fetch', (event) => {
+        event.respondWith(caches.match(event.request).then((response) => response || fetch(event.request)));
+      });
+    `;
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    const swUrl = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(swUrl).catch(() => {});
+  }
+
+  console.log('Tutorial WhatsApp Business carregado com sucesso.');
+});
+</script>
+</body>
+</html>
+
+
